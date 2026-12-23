@@ -1,0 +1,231 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6941E9 0%, #308D96 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  padding: 20px;
+  user-select: none;
+}
+
+#app {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+#progress {
+  color: rgba(255,255,255,0.85);
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+#word-card {
+  background: white;
+  border-radius: 24px;
+  padding: 28px 48px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 260px;
+}
+
+#word {
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  font-weight: 900;
+  color: #3a3a6e;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+#choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+}
+
+.choice-btn {
+  background: white;
+  border: 4px solid transparent;
+  border-radius: 20px;
+  padding: 20px 10px;
+  font-size: clamp(2.8rem, 10vw, 4.5rem);
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s, background 0.12s, box-shadow 0.12s;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 110px;
+}
+
+.choice-btn:hover:not(:disabled) {
+  transform: scale(1.07);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
+
+.choice-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.choice-btn.correct {
+  border-color: #22c55e;
+  background: #f0fdf4;
+  animation: pop 0.35s ease;
+}
+
+.choice-btn.wrong {
+  border-color: #ef4444;
+  background: #fef2f2;
+  animation: shake 0.4s ease;
+}
+
+.choice-btn:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.choice-btn.wrong:disabled {
+  opacity: 1;
+}
+
+/* Feedback overlay */
+#choices-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+#feedback {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 10;
+}
+
+#feedback.show {
+  opacity: 1;
+}
+
+#feedback.correct-bg {
+  background: rgba(34, 197, 94, 0.3);
+}
+
+#feedback.wrong-bg {
+  background: rgba(239, 68, 68, 0.3);
+}
+
+#feedback-icon {
+  font-size: clamp(5rem, 20vw, 8rem);
+  line-height: 1;
+}
+
+#countdown {
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 900;
+  color: #ef4444;
+  background: white;
+  border-radius: 50%;
+  width: clamp(64px, 12vw, 90px);
+  height: clamp(64px, 12vw, 90px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+#countdown:empty {
+  display: none;
+}
+
+/* End screen */
+#end-screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+
+#end-screen.visible {
+  display: flex;
+}
+
+#app.ended {
+  display: none;
+}
+
+.end-emoji {
+  font-size: 5rem;
+  animation: bounce 0.8s infinite alternate;
+}
+
+.end-title {
+  color: white;
+  font-size: clamp(2rem, 7vw, 3rem);
+  font-weight: 900;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.end-sub {
+  color: rgba(255,255,255,0.9);
+  font-size: 1.3rem;
+}
+
+.replay-btn {
+  background: white;
+  color: #764ba2;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 48px;
+  font-size: 1.4rem;
+  font-weight: 900;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.replay-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-10px); }
+  40%       { transform: translateX(10px); }
+  60%       { transform: translateX(-8px); }
+  80%       { transform: translateX(8px); }
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-16px); }
+}
